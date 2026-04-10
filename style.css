@@ -1,0 +1,354 @@
+:root {
+    --nude: #f5f5dc;
+    --baby-blue: #add8e6;
+    --soft-yellow: #ffffe0;
+    --soft-green: #90ee90;
+    --light-green: #98fb98;
+    --text-color: #292828;
+    --bg-color: #fff5cf;
+    --dark-brown: #221c1c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 2rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--soft-green);
+}
+
+section {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+#hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 6rem 2rem;
+    justify-content: center;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(252, 244, 236, 0.7), rgba(248, 239, 229, 0.78)),
+        url('images/yoga.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(1.08) saturate(0.7) contrast(0.88);
+    transform: scale(1.02);
+    z-index: -1;
+}
+
+#hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+#hero h1 {
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    margin-bottom: 0;
+    color: #35211b;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 0.95;
+}
+
+#hero p {
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin-bottom: 0.4rem;
+    color: #4b372f;
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+#hero .btn {
+    background-color: #ead7be;
+    color: #4a2f26;
+    padding: 1.35rem 2.7rem;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 14px 32px rgba(163, 126, 68, 0.2);
+}
+
+#hero .btn:hover {
+    background-color: #f0e0cb;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #FFF8DC;
+    color: #8B4513;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #FFFACD;
+}
+
+#events h2,
+#price h2,
+#location h2,
+#contact h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+    color: #463126;
+    line-height: 1.2;
+}
+
+#events,
+#price,
+#location,
+#contact {
+    width: min(1120px, calc(100% - 2rem));
+    margin-left: auto;
+    margin-right: auto;
+    padding: 4.5rem 2rem;
+    border-radius: 32px;
+    box-shadow: 0 18px 45px rgba(141, 108, 70, 0.12);
+}
+
+#events {
+    background: linear-gradient(135deg, #fff2c9 0%, #ffe4dc 100%);
+}
+
+#price {
+    background: linear-gradient(135deg, #dff7ef 0%, #fff6c8 100%);
+}
+
+#location {
+    background: linear-gradient(135deg, #dff0ff 0%, #fce3d8 100%);
+}
+
+#contact {
+    background: linear-gradient(135deg, #ffe5d6 0%, #fff4d8 100%);
+}
+
+#events h2::after {
+    content: " \1F9D8\200D\2640\FE0F";
+}
+
+#price h2::after {
+    content: " \1F64C\1F3FB";
+}
+
+#location h2::after {
+    content: " \1F4CD";
+}
+
+#contact h2::after {
+    content: " \1F90D";
+}
+
+.events-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.event {
+    border-radius: 15px;
+    padding: 1.15rem 1.25rem;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    min-width: 200px;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    box-shadow: 0 10px 24px rgba(96, 71, 58, 0.08);
+}
+
+.event:hover,
+.price:hover,
+.social a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(96, 71, 58, 0.14);
+    filter: saturate(1.05);
+}
+
+#events .events-row:nth-of-type(2) .event:nth-child(1) {
+    background-color: #ffdbe8 !important;
+}
+
+#events .events-row:nth-of-type(2) .event:nth-child(2) {
+    background-color: #ffe2c8 !important;
+}
+
+#events .events-row:nth-of-type(2) .event:nth-child(3) {
+    background-color: #ececec !important;
+}
+
+.prices {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.price {
+    border-radius: 15px;
+    padding: 1.1rem 1.4rem;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(96, 71, 58, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+#location p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #4d3a31;
+}
+
+#location iframe {
+    border-radius: 15px;
+    max-width: 100%;
+    height: 450px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.social a {
+    text-decoration: none;
+    color: #4b372d;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 0.85rem 1.15rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(96, 71, 58, 0.08);
+}
+
+.social a:hover {
+    color: #2f5b4c;
+}
+
+.phones p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #4d3a31;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav {
+        margin-top: 1rem;
+    }
+
+    nav a {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    #hero h1 {
+        font-size: clamp(2.75rem, 12vw, 4rem);
+    }
+
+    #hero p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .events-row,
+    .prices,
+    .social {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .event,
+    .price {
+        min-width: 250px;
+    }
+
+    #events,
+    #price,
+    #location,
+    #contact {
+        width: calc(100% - 1.25rem);
+        padding: 3.5rem 1.5rem;
+        border-radius: 24px;
+    }
+
+    #location iframe {
+        width: 100%;
+        height: 300px;
+    }
+}
